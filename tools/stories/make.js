@@ -27,7 +27,9 @@ const libAdds = lib.sections.map(s => {
   return { id: s.id, ja: s.ja, titles: s.entries.map(e => e.title).filter(t => !before.includes(t)) };
 }).filter(x => x.titles.length).sort((a, b) => b.titles.length - a.titles.length);
 const MATERIAL = ['material', 'mockup', 'process', 'craft'];
-const short = t => { const m = t.match(/（([^）]+)）/); return m ? m[1] : t; };
+// 図鑑のボタンと同じ短い名前（library.json の short）を使う。無ければ題名の括弧の中
+const shortOf = Object.fromEntries(lib.sections.flatMap(s => s.entries.filter(e => e.short).map(e => [e.title, e.short])));
+const short = t => { if (shortOf[t]) return shortOf[t]; const m = t.match(/（([^）]+)）/); return m ? m[1] : t; };
 let libRows = libAdds.slice(0, 4);
 if (libAdds.length > 4) {
   const rest = libAdds.slice(3);
