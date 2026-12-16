@@ -51,7 +51,7 @@ const css = `<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:
 .list span{font-family:"IBM Plex Sans",sans-serif;font-weight:700}
 .lib li{padding:18px 0 14px;line-height:1.5;align-items:baseline;gap:24px}
 .lib li>div{min-width:0}
-.lib small{display:block;font-size:28px;font-weight:500;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:28px;font-weight:500;line-height:1.55;margin-top:4px;word-break:auto-phrase}
 </style>`;
 
 const head = `<div class="top"><span class="logo">PRODD<span class="dt">.</span></span><span class="pill">${esc(d.issueLabel)}</span></div>`;
