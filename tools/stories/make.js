@@ -39,18 +39,18 @@ const libHead = libAdds.every(x => MATERIAL.includes(x.id)) ? '素材の図鑑�
 
 const css = `<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{margin:0}
-.s{width:1080px;height:1920px;background:#FF5A1F;color:#000;font-family:"Noto Sans JP",sans-serif;font-weight:500;letter-spacing:.04em;position:relative;padding:230px 84px 0;overflow:hidden}
-.logo{font-family:"IBM Plex Sans",sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1}.logo .dt{color:#fff}
+.s{width:1080px;height:1920px;background:#000;color:#fff;font-family:"Noto Sans JP",sans-serif;font-weight:500;letter-spacing:.04em;position:relative;padding:230px 84px 0;overflow:hidden}
+.logo{font-family:"IBM Plex Sans",sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1}.logo .dt{color:#FF5A1F}
 .top{display:flex;justify-content:space-between;align-items:center}.top .logo{font-size:64px}
-.pill{font-family:"IBM Plex Sans","Noto Sans JP",sans-serif;font-weight:700;font-size:28px;border:3px solid #000;border-radius:999px;padding:8px 20px;letter-spacing:0}
+.pill{font-family:"IBM Plex Sans","Noto Sans JP",sans-serif;font-weight:700;font-size:28px;border:3px solid #fff;border-radius:999px;padding:8px 20px;letter-spacing:0}
 .jp{word-break:auto-phrase;text-wrap:pretty}
-.lab{font-size:32px;font-weight:900;color:#fff;margin:0 0 30px}
+.lab{font-size:32px;font-weight:900;color:#FF5A1F;margin:0 0 30px}
 .q{font-size:128px;font-weight:900;line-height:1.22;letter-spacing:0;margin:0}
 .lead{font-size:34px;line-height:1.75;margin:56px 0 0}
 .list{list-style:none;padding:0;margin:70px 0 0;font-size:44px;font-weight:900;line-height:1.9}
-.list li{border-top:3px solid #000;padding:18px 0 10px;display:flex;justify-content:space-between}
-.list li:last-child{border-bottom:3px solid #000}
-.list span{font-family:"IBM Plex Sans",sans-serif;font-weight:700}
+.list li{border-top:2px solid rgba(255,255,255,.55);padding:18px 0 10px;display:flex;justify-content:space-between}
+.list li:last-child{border-bottom:2px solid rgba(255,255,255,.55)}
+.list span{font-family:"IBM Plex Sans",sans-serif;font-weight:700;color:#FF5A1F}
 .lib li{padding:18px 0 14px;line-height:1.5;align-items:baseline;gap:24px}
 .lib li>div{min-width:0}
 .lib small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:28px;font-weight:500;line-height:1.55;margin-top:4px;word-break:auto-phrase}
