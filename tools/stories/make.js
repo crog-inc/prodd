@@ -120,11 +120,14 @@ async function fixOrphans(page) {
     }
     problems = problems.concat(await fixOrphans(page));
     await (await page.$('.s')).screenshot({ path: path.join(outDir, name), omitBackground: true });
+    // インスタの自動投稿は JPEG しか受け付けないので、ストーリーズ用に JPEG も書き出す
+    if (name !== 'highlight.png') { fs.mkdirSync(path.join(outDir, 'ig'), { recursive: true }); await (await page.$('.s')).screenshot({ path: path.join(outDir, 'ig', name.replace('.png', '.jpg')), type: 'jpeg', quality: 92 }); }
     console.log('wrote', path.join(outDir, name));
   }
   await browser.close();
   // 増えたページがない週は、前の週の 3.png を残さない
   if (!libAdds.length && fs.existsSync(path.join(outDir, '3.png'))) { fs.unlinkSync(path.join(outDir, '3.png')); console.log('removed 3.png（Libraryの更新なし）'); }
+  if (!libAdds.length && fs.existsSync(path.join(outDir, 'ig', '3.jpg'))) fs.unlinkSync(path.join(outDir, 'ig', '3.jpg'));
   fs.writeFileSync(statePath, JSON.stringify(state, null, 1) + '\n');
   if (problems.length) console.warn('改行を直しきれなかった文:', problems);
 })().catch(e => { console.error(e); process.exit(1); });

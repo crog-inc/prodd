@@ -35,3 +35,16 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git commit -m "ストーリーズ画像を更新（$(node -p "require('./news.json').issueLabel")）"
           git push
+      - name: インスタのストーリーズに投稿（1つの号につき1回だけ）
+        if: github.ref == 'refs/heads/main'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          if [ -z "$IG_TOKEN" ]; then echo "IG_TOKEN が未登録なので投稿しない"; exit 0; fi
+          GITHUB_SHA=$(git rev-parse HEAD) node tools/stories/post.js
+          git add stories/posted.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "インスタに投稿済み（$(node -p "require('./news.json').issueLabel")）"
+          git push
