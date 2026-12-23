@@ -23,7 +23,7 @@ jobs:
           node-version: 22
       - name: Playwright を用意
         run: |
-          npm install --no-save --no-package-lock playwright@1
+          npm install --no-save --no-package-lock playwright@1.66.0
           npx playwright install --with-deps chromium
       - name: 画像を書き出す
         run: node tools/stories/make.js
