@@ -1,4 +1,5 @@
-// stories/ig/*.jpg を、crog.inc のインスタのストーリーズに順番に投稿する。
+// stories/ig/1.jpg（今週の問い）だけを、crog.inc のインスタのストーリーズに投稿する。
+// 2.jpg はリンクスタンプ（prodd.jp）を付けて手で投稿するので、ここでは投稿しない。
 // 1つの号につき1回だけ（stories/posted.json に投稿済みの号を記録する）。
 // 使い方: IG_TOKEN=... GITHUB_SHA=... GITHUB_REPOSITORY=... node tools/stories/post.js
 // リンクのスタンプは、インスタの仕組み上つけられない。
@@ -27,7 +28,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   if (!token || !sha || !repo) throw new Error('IG_TOKEN / GITHUB_SHA / GITHUB_REPOSITORY が足りません');
   if (posted.issue === d.issue) { console.log(`${d.issueLabel} は投稿済み。何もしない`); return; }
-  const files = ['1.jpg', '2.jpg', '3.jpg'].filter(f => fs.existsSync(path.join(root, 'stories', 'ig', f)));
+  const files = ['1.jpg'].filter(f => fs.existsSync(path.join(root, 'stories', 'ig', f)));
   if (!files.length) throw new Error('stories/ig に画像がありません');
   const ids = [];
   for (const f of files) {
